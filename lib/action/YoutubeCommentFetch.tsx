@@ -1,8 +1,4 @@
-const apiKeys = [
-  "REDACTED_GOOGLE_API_KEY",
-  "API_KEY_2",
-  "API_KEY_3",
-]; // Add your API keys here
+const apiKeys = ["API_KEY_2", "API_KEY_3"]; // Add your API keys here
 let currentApiKeyIndex = 0;
 
 let nextPageToken = "";
