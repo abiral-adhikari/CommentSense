@@ -1,434 +1,124 @@
-<p align="center">
-    <img src="public/assets/images/CommentSense.png" width="200" style="border-radius: 20px;" />
-</p>
-<p align="center">
-    <h1 align="center">CommentSense</h1>
-</p>
+# CommentSense
 
-<p align="center">
-  <img src="https://img.shields.io/github/license/Eemayas/CommentSense?style=flat&color=0080ff" alt="license">
-  <img src="https://img.shields.io/github/last-commit/Eemayas/CommentSense?style=flat&logo=git&logoColor=white&color=0080ff" alt="last-commit">
-  <img src="https://img.shields.io/github/languages/top/Eemayas/CommentSense?style=flat&color=0080ff" alt="repo-top-language">
-  <img src="https://img.shields.io/github/languages/count/Eemayas/CommentSense?style=flat&color=0080ff" alt="repo-language-count">
-  <img src="https://img.shields.io/github/issues/Eemayas/CommentSense?style=flat&color=0080ff" alt="open-issues">
-  <img src="https://img.shields.io/github/forks/Eemayas/CommentSense?style=flat&color=0080ff" alt="forks">
-  <img src="https://img.shields.io/github/stars/Eemayas/CommentSense?style=flat&color=0080ff" alt="stars">
-  <img src="https://img.shields.io/github/issues-pr/Eemayas/CommentSense?style=flat&color=0080ff" alt="pull-requests">
-  <img src="https://img.shields.io/github/contributors/Eemayas/CommentSense?style=flat&color=0080ff" alt="contributors">
-  <img src="https://img.shields.io/github/commit-activity/m/Eemayas/CommentSense?style=flat&color=0080ff" alt="commit-activity">
-  <img src="https://img.shields.io/github/languages/code-size/Eemayas/CommentSense?style=flat&color=0080ff" alt="code-size">
-  <img src="https://img.shields.io/github/repo-size/Eemayas/CommentSense?style=flat&color=0080ff" alt="repo-size">
-  <img src="https://img.shields.io/github/v/release/Eemayas/CommentSense?style=flat&color=0080ff" alt="release-version">
-  <img src="https://img.shields.io/codecov/c/github/Eemayas/CommentSense?style=flat&color=0080ff" alt="coverage">
-  <img src="https://img.shields.io/snyk/vulnerabilities/github/Eemayas/CommentSense?style=flat&color=0080ff" alt="security">
-  <img src="https://img.shields.io/website?style=flat&color=0080ff&url=https%3A%2F%2Fexample.com" alt="performance">
-  <img src="https://img.shields.io/github/commit-activity/y/Eemayas/CommentSense?style=flat&color=0080ff" alt="activity">
-</p>
+**Sentiment analysis for YouTube comments · Kathmandu University · COMP 311 · Fifth semester**
 
-<p align="center">
-    <em>Constructed using the following tools and technologies:</em>
-</p>
+Compare how three recurrent networks interpret one English comment, or score a video's latest top-level comments and download a CSV. The single-comment workflow runs locally without a YouTube account, API key or database.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6.svg?style=for-the-badge&logo=TypeScript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/CSS3-1572B6.svg?style=for-the-badge&logo=CSS3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=for-the-badge&logo=JavaScript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/HTML5-E34F26.svg?style=for-the-badge&logo=HTML5&logoColor=white" alt="HTML">
-  <img src="https://img.shields.io/badge/HTML5-E34F26.svg?style=for-the-badge&logo=HTML5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1572B6.svg?style=for-the-badge&logo=CSS3&logoColor=white" alt="CSS">
-  <img src="https://img.shields.io/badge/Python-3776AB.svg?style=for-the-badge&logo=Python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Next.js-000000.svg?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
-  <img src="https://img.shields.io/badge/Electron-47848F.svg?style=for-the-badge&logo=Electron&logoColor=white" alt="Electron">
-  <img src="https://img.shields.io/badge/Prettier-F7B93E.svg?style=for-the-badge&logo=Prettier&logoColor=black" alt="Prettier">
-</p>
-    
-# Project Overview
-**CommentSense** is a web application that enhances user interaction on websites by providing a smart and efficient sentiment analysis of the YouTube comments. It leverages libraries like React, Redux, and MongoDB for state management and database interaction, ensuring seamless user experiences. Additionally, the project incorporates Next-Auth for authentication, Tailwind CSS and Headless UI for UI components, and Framer Motion for animation, making it a robust and visually appealing application. The key features of the project include support for Next.js 14.0.0, React 17.7.2, Redux, MongoDB, Next-Auth, Tailwind CSS, and Framer Motion, with scripts for development, building, starting, and linting.
+[Quick start](#quick-start) · [Train and evaluate](#train-and-evaluate) · [Deployment](docs/deployment.md) · [Data](data/README.md) · [Team](#team-and-project-history)
 
-# Table of Content
+![CommentSense single-comment comparison interface](docs/comment-comparison.png)
 
-- [Project Overview](#project-overview)
-- [Key Features](#key-features)
-- [Folder Structure](#folder-structure)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-    - [Step 1: Clone the Repository](#step-1-clone-the-repository)
-    - [Step 2: Install Dependencies](#step-2-install-dependencies)
-    - [Step 3: Set Environment Variables](#step-3-set-environment-variables)
-    - [Step 4: Configure Environment Variables](#step-4-configure-environment-variables)
-  - [Running the Project](#running-the-project)
-    - [Step 1: Build and Compile](#step-1-build-and-compile)
-    - [Step 2: Start Development Server](#step-2-start-development-server)
-  - [Tests](#tests)
-  - [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-    - [Contributing Guidelines](#contributing-guidelines)
-- [Contributors](#contributors)
-- [License](#license)
+## Quick start
 
-# Features
-- Real-time sentiment analyis of comment posting and updates.
-- Utilization of Deep Learning model like LSTM, RNN, GRU and transformer like RoBerta
-- Optimized for performance with **Next.js**.
-- Deployable on **Vercel**.
+Use Python 3.11 and Node.js 22 or 24. Run Python commands from the repository root. The commands below use a macOS or Linux shell. On Windows, activate the virtual environment with `.venv\Scripts\Activate.ps1` in PowerShell.
 
-# Folder Structure
-```sh
-CommentSense/
-├── .prettierrc
-├── tsconfig.json
-├── README.md
-├── st.css
-├── tailwind.config.ts
-├── .gitignore
-├── components/
-│   ├── HeroCarousel.tsx
-│   ├── SentimentAnalysisSectionWrapper.tsx
-│   ├── AuthFormBox.tsx
-│   ├── EndpointSetup.tsx
-│   ├── CommentSection.tsx
-│   ├── InputField.tsx
-│   ├── ForgotPassword.tsx
-│   ├── TextField.tsx
-│   ├── Navbar.tsx
-│   ├── Modals.tsx
-│   ├── Searchbar.tsx
-│   ├── YoutubeVideoSection.tsx
-│   ├── CommentsCards.tsx
-│   ├── ModelDetailSection.tsx
-│   ├── DropDown.tsx
-│   ├── UserCard.tsx
-│   ├── ProfileDropDown.tsx
-│   ├── Sidebar.tsx
-│   └── Icons.tsx
-├── public/
-│   ├── vercel.svg
-│   ├── assets/
-│   │   ├── images/
-│   │   │   ├── CommentSense-removebg-preview.png
-│   │   │   ├── hero-1.jpg
-│   │   │   ├── hero-5.svg
-│   │   │   ├── CommentSense.png
-│   │   │   ├── hero-3.svg
-│   │   │   ├── trending.svg
-│   │   │   ├── hero-4.jpg
-│   │   │   ├── hero-1.svg
-│   │   │   ├── CommentSense.webp
-│   │   │   ├── hero-4.svg
-│   │   │   ├── hero-2.jpg
-│   │   │   ├── hero-3.jpg
-│   │   │   ├── hero-2.svg
-│   │   │   └── details.svg
-│   │   └── icons/
-│   │       ├── bag.svg
-│   │       ├── logo copy.svg
-│   │       ├── x-close.svg
-│   │       ├── bookmark.svg
-│   │       ├── star.svg
-│   │       ├── check.svg
-│   │       ├── square.svg
-│   │       ├── chart.svg
-│   │       ├── mail.svg
-│   │       ├── chevron-down.svg
-│   │       ├── price-tag.svg
-│   │       ├── arrow-down.svg
-│   │       ├── sun.svg
-│   │       ├── comment.svg
-│   │       ├── logo.svg
-│   │       ├── red-heart.svg
-│   │       ├── user.svg
-│   │       ├── share.svg
-│   │       ├── hand-drawn-arrow.svg
-│   │       ├── search.svg
-│   │       ├── black-heart.svg
-│   │       ├── arrow-up.svg
-│   │       ├── arrow-right.svg
-│   │       └── frame.svg
-│   └── next.svg
-├── package-lock.json
-├── lib/
-│   ├── context/
-│   │   ├── AuthProvider.tsx
-│   │   └── ReduxProvider.tsx
-│   ├── model/
-│   │   ├── userDetail.model.ts
-│   │   └── userLogin.model.ts
-│   ├── store/
-│   │   └── Reducer/
-│   │       ├── commentDataReducer.ts
-│   │       ├── commentDataPaginationReducer.ts
-│   │       ├── constant.ts
-│   │       ├── modalReducer.ts
-│   │       ├── searchPromptReducer.ts
-│   │       ├── textReducer.ts
-│   │       ├── store.ts
-│   │       ├── index.ts
-│   │       ├── BaseUrlReducer.ts
-│   │       └── youtubeLinkReducer.ts
-│   ├── action/
-│   │   ├── LoginFunctionalities.tsx
-│   │   ├── YoutubeCommentFetch.tsx
-│   │   └── ScrollFunctionalities.tsx
-│   ├── CommentsData.ts
-│   ├── mongoose.ts
-│   └── utils/
-│       └── motion.js
-├── app/
-│   ├── resetpassword/
-│   │   └── page.tsx
-│   ├── forgotpassword/
-│   │   └── page.tsx
-│   ├── globals.css
-│   ├── style.css
-│   ├── (home)/
-│   │   └── components/
-│   │       ├── YouTubeCommentAnalysisTablarView.tsx
-│   │       └── ExportCSVButton.tsx
-│   ├── api/
-│   │   ├── login/
-│   │   │   └── route.ts
-│   │   ├── user/
-│   │   │   └── route.ts
-│   │   ├── flask/
-│   │   │   ├── Model/
-│   │   │   │   ├── RNN_sentimentmodel.h5
-│   │   │   │   ├── GRU_sentimentmodel.h5
-│   │   │   │   └── rnnmodel.h5
-│   │   │   ├── README.md
-│   │   │   ├── global_variables.py
-│   │   │   ├── Tokenizer/
-│   │   │   │   ├── LSTMtokenizer.pkl
-│   │   │   │   └── RNNtokenizer.pkl
-│   │   │   ├── preprocessing.py
-│   │   │   ├── apis copy.py
-│   │   │   ├── constants.py
-│   │   │   ├── app.py
-│   │   │   ├── test.py
-│   │   │   ├── Analysis/
-│   │   │   │   ├── singleComment.py
-│   │   │   │   ├── LSTM.py
-│   │   │   │   ├── GRU.py
-│   │   │   │   ├── RNN.py
-│   │   │   │   └── roberta.py
-│   │   │   ├── requirements.txt
-│   │   │   └── utils/
-│   │   │       ├── prediction_utils.py
-│   │   │       ├── load_roberta_model.py
-│   │   │       ├── preprocessing.py
-│   │   │       ├── model_downloader.py
-│   │   │       ├── comment_scrapping.py
-│   │   │       └── utils.py
-│   │   ├── register/
-│   │   │   └── route.ts
-│   │   └── auth/
-│   │       └── [...nextauth]/
-│   │           ├── options.ts
-│   │           └── route.ts
-│   ├── login/
-│   │   └── page.tsx
-│   ├── predict/
-│   │   ├── components/
-│   │   │   ├── TabularView.tsx
-│   │   │   └── TextbarEntry.tsx
-│   │   └── page.tsx
-│   ├── layout.tsx
-│   ├── constants/
-│   │   └── apiEndpints.ts
-│   ├── page.tsx
-│   ├── favicon.ico
-│   ├── personaldetail/
-│   │   ├── style.css
-│   │   ├── components/
-│   │   │   ├── ProfileImageUploader.tsx
-│   │   │   └── ProfileForm.tsx
-│   │   ├── page.tsx
-│   │   └── types/
-│   │       └── index.ts
-│   └── register/
-│       └── page.tsx
-├── package copy.json
-├── next.config.js
-├── postcss.config.js
-├── check-env.js
-├── requirements.txt
-├── types.ts
-├── tries.html
-└── package.json
-
-36 directories, 143 files
-```
-# Getting Started
-Welcome to CommentSense! This is a comprehensive installation guide that will walk you through setting up the project on your local machine.
-
-## Prerequisites
-Before installing CommentSense, ensure you have the following software and tools installed:
-
-* Node.js (14.17 or higher) - [Download](https://nodejs.org/en/download/)
-* npm (6.14 or higher) - included with Node.js installation
-* yarn (1.22 or higher) - [Install](https://yarnpkg.com/getting-started)
-* Git (2.29 or higher) - [Download](https://git-scm.com/downloads)
-* Python (3.11 or higher) -[Download](https://www.python.org/downloads/)
-
-
-## Installation
-
-### Step 1: Clone the Repository
-Clone the CommentSense repository from GitHub using:
+### 1. Train a small model set
 
 ```bash
-git clone https://github.com/Eemayas/CommentSense.git
-```
-
-Navigate into the cloned directory:
-```bash
+git clone https://github.com/abiral-adhikari/CommentSense.git
 cd CommentSense
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m training.train --per-class 100 --epochs 1
+python -m unittest -v
 ```
 
-### Step 2: Install Dependencies
+This smoke test uses 300 examples to check the path from data to predictions. **Use a full training run for meaningful predictions.** No separate data download or Google Drive login is required.
 
-Install all dependencies required by the project using:
+### 2. Start Flask
 
 ```bash
-python3 -m venv venv && venv/bin/activate && pip install -r requirements.txt && yarn install
+python -m flask --app backend.app run --host 127.0.0.1 --port 5328
 ```
 
-or with npm:
+[Check the loaded model directories](http://127.0.0.1:5328/health). If the response is `503`, check that you trained from the project root or set `MODEL_DIR` to the parent of the model folders.
+
+### 3. Start Next.js in a second terminal
 
 ```bash
-python3 -m venv venv && venv/bin/activate && pip install -r requirements.txt && npm install
-```
-
-This may take a few minutes to complete, as it downloads and installs numerous packages.
-
-### Step 3: Set Environment Variables
-
-Create a `.env` file in the root directory and set environment variables as needed. The following example sets API keys for authentication:
-
-```makefile
-GOOGLE_CLIENT_ID=<GOOGLE_CLIENT_ID_KEY>
-GOOGLE_CLIENT_SECRET=<GOOGLE_CLIENT_SECRET_KEY>
-GITHUB_ID=<GITHUB_ID_KEY>
-GITHUB_SECRET=<GITHUB_SECRET_KEY>
-NEXTAUTH_SECRET=<NEXTAUTH_SECRET_KEY>
-MONGODB_URI=<MONGODB_URI_KEY>
-YOUTUBEAPI=<YOUTUBEAPI_KEY>
-```
-
-Replace `<GOOGLE_CLIENT_ID_KEY>`, `<GOOGLE_CLIENT_SECRET_KEY>`, `<GITHUB_ID_KEY>`, `<GITHUB_SECRET_KEY>`, `<NEXTAUTH_SECRET_KEY>`, `<MONGODB_URI_KEY>`, and `<YOUTUBEAPI_KEY>` with your actual API key and auth domain values.
-
-### Step 4: Configure Environment Variables
-
-Configure environment variables using the following command:
-
-```bash
-yarn env
-```
-
-or with npm:
-
-```bash
-npm run env
-```
-
-This will create a `.env` file in the root directory, populated with default values for environment variables.
-
-## Running the Project
-### Step 1: Build and Compile
-
-Build and compile the project using:
-
-```bash
-yarn build
-```
-
-or with npm:
-
-```bash
-npm run build
-```
-
-This step compiles all TypeScript code into JavaScript, making it ready to be executed by a web browser.
-
-### Step 2: Start Development Server
-
-Start the development server using:
-
-```bash
-yarn dev
-```
-
-or with npm:
-
-```bash
+cd CommentSense/frontend
+npm ci
 npm run dev
 ```
 
-This will launch the application on `http://localhost:3000` or another specified port, depending on your configuration. You can now access and interact with CommentSense in your web browser.
+Open [Single comment](http://localhost:3000/predict) and try “I loved the soundtrack, but the ending felt rushed.” Each available classifier returns three scores and a label. Disagreement between models is useful when a comment contains mixed opinions.
 
-### For Hosted website
-1. Open the [collab](https://colab.research.google.com/drive/15P4siaaG-bKo0mJxJzguwemtNYRBLSWE#scrollTo=1VDezgRvbDGR) file.
-2. Click **Run all** option in the section **Runtime**
+For [YouTube analysis](http://localhost:3000), enable YouTube Data API v3 and export `YOUTUBE_API_KEY` in the **Flask terminal** before restarting Flask. Paste a watch URL, short link or Shorts URL. Choose a model and up to 100 recent top-level comments. The client displays 12 results per page. **Download CSV** exports the full returned batch. Replies and private videos are outside this workflow.
 
-## Troubleshooting
+## Repository map
 
-Common issues that may arise during installation and how to resolve them:
+| Path | Purpose |
+| --- | --- |
+| [data/](data/README.md) | Compressed, cleaned Twitter corpus, class counts, source credit and rebuild instructions |
+| [training/notebooks/](training/notebooks) | Original Colab work on collection, preprocessing, vectorization and model experiments |
+| [training/prepare.py](training/prepare.py) | Build the portable corpus from the team or Kaggle CSV |
+| [training/train.py](training/train.py) | Balance, split, train, evaluate and export models |
+| [sentiment.py](sentiment.py) | Shared word normalization, vocabulary, padding and label order |
+| `artifacts/` | Local model output, excluded from Git |
+| [backend/](backend) | Flask inference, YouTube access, optional RoBERTa support and container build |
+| [frontend/](frontend) | Next.js, TypeScript, Redux, result tables, CSV export and optional accounts |
+| [test_pipeline.py](test_pipeline.py) | Input validation, saved-model inference and simulated YouTube pagination |
 
-* **Error: Cannot find module '...'**: Ensure you have installed all dependencies by running `yarn install` or `npm install`.
-* **Error: Invalid configuration**: Review your environment variables in `.env` file and update as necessary.
-* **Error: Docker container not found**: Restart the Docker daemon using `systemctl restart docker` (on Linux) or `sudo kill -9 $(ps aux | grep "docker" | awk '{print $2}')`.
-* **Error: TypeScript compilation issues**: Review your TypeScript code for errors and fix as necessary.
+## Train and evaluate
 
-By following this installation guide, you should now have a working version of CommentSense running on your local machine. If you encounter any difficulties or issues during the process, refer to the troubleshooting section above for assistance.
-# Contributing
+```bash
+# Train all three networks on the balanced corpus.
+python -m training.train
 
-Contributions are welcome! Here are several ways you can contribute:
+# Or train one network into a separate directory.
+python -m training.train --model LSTM --output artifacts/full
+MODEL_DIR=artifacts/full python -m unittest -v
+```
 
-- **[Submit Pull Requests](https://github.com/Eemayas/CommentSense/pulls)**: Review open PRs, and submit your own PRs.
-- **[Join the Discussions](https://github.com/Eemayas/CommentSense/discussions)**: Share your insights, provide feedback, or ask questions.
-- **[Report Issues](https://github.com/Eemayas/CommentSense/issues)**: Submit bugs found or log feature requests for CommentSense.
+The training command reads [159,366 distinct examples](data/README.md), balances the classes to 34,894 examples each, and reserves 20% for testing. It splits validation data from the remaining pool and learns a vocabulary of up to 30,000 entries from the training fold. The label order is **negative, neutral, positive**. Seed 42 controls sampling and splitting. Hardware and library versions can still affect results.
 
-### Contributing Guidelines
+Each network uses 128-dimensional embeddings, recurrent layers of 128 and 32 units, a 32-unit ReLU layer, dropout and a three-class softmax. Training uses Adam, sparse categorical cross-entropy and early stopping on validation loss. LSTM and GRU process text in both directions.
 
-1. **Fork the Repository**:
-    - Start by forking the project repository to your GitHub account.
-2. **Clone the Repository**:
-    - Clone your forked repository to your local machine using the command:
-    ```sh
-    git clone https://github.com/your-username/CommentSense.git
-    ```
-    - Replace ``your-username`` with your GitHub username.
-3. **Create a New Branch**:
-    - Create a new branch for your changes using the command:
-    ```sh
-    git checkout -b your-branch-name
-    ```
-4. **Make Your Changes**:
-    - Edit, add, or delete files as needed. Ensure your changes align with the project's contribution guidelines.
-5. **Commit Your Changes**:
-    - Stage your changes and commit them with a descriptive message:
-      ```bash
-      git add .
-      git commit -m "Your descriptive message"
-      ```
-6. **Push Your Changes:**
-    - Push your branch to your forked repository:
-      ```bash
-      git push origin your-branch-name
-      ```
-7. **Create a Pull Request (PR):**
-    - Go to the original repository on GitHub and click “Compare & pull request.” Provide a clear description of the changes and submit the PR.
+| Model | Sequence length | Dropout | Batch | Max epochs | Validation fraction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| LSTM | 50 | 0.70 | 256 | 20 | 20% |
+| GRU | 50 | 0.50 | 256 | 20 | 20% |
+| RNN | 100 | 0.32 | 128 | 30 | 10% |
 
-Once your PR is reviewed and approved, it will be merged into the main branch.
+Training writes one directory per model. Keep the three files together when copying a run.
 
-# Contributors
+```text
+artifacts/
+├── GRU/
+├── LSTM/
+│   ├── model.keras      architecture and learned weights
+│   ├── tokenizer.json   vocabulary, length and ordered labels
+│   └── metrics.json     input hash, split sizes, curves and test metrics
+└── RNN/
+```
 
-| Avatar | Contributor | GitHub Profile | No of Contributions |
-|:--------:|:--------------:|:----------------:|:-------------------:|
-| <img src='https://avatars.githubusercontent.com/u/100434825?v=4' width='40' height='40' style='border-radius:50%;'/> | Eemayas | [@Eemayas](https://github.com/Eemayas) | 56 |
+The repository excludes trained weights and fitted vocabularies. These binary outputs can be large, depend on the exact run and must stay paired. To serve an existing run, point `MODEL_DIR` at its parent directory or mount it at `/models` in the [backend container](docs/deployment.md). Restart Flask after replacing any files.
 
-# License
+## Results from the course report
 
-This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
+The team compared three classifiers on 21,306 held-out examples. These are the results recorded in section 3.6 of the January 2024 report. The table gives class-level F1 and overall accuracy.
 
----
+| Network | Negative F1 | Neutral F1 | Positive F1 | Accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Bidirectional LSTM | 0.89 | 0.94 | 0.89 | **91%** |
+| Bidirectional GRU | 0.88 | 0.92 | 0.89 | 90% |
+| Simple RNN | 0.86 | 0.92 | 0.86 | 88% |
+
+The [original notebooks](training/notebooks) record several versions of preprocessing and training. The file originally titled “Copy of GRU” contains SimpleRNN layers and is preserved as [recurrent-experiment.ipynb](training/notebooks/recurrent-experiment.ipynb). The runnable trainer implements the report’s bidirectional GRU. It also removes duplicate texts, fits vocabularies on training data only and uses the same tokenizer logic at inference time. These choices change the split and scores. Read `metrics.json` for each new run.
+
+Training labels come from Twitter. Sarcasm, multilingual dialogue and YouTube-specific slang can produce misleading scores. Scores describe model confidence, and the reported accuracy applies to the original test set. Optional pretrained RoBERTa is a separate comparison model.
+
+## Team and project history
+
+**Comment Sense** was a third-year, first-semester Computer Engineering project in the Department of Computer Science and Engineering at Kathmandu University. The team submitted the COMP 311 report to Mr. Dhiraj Shrestha on 1 January 2024.
+
+| Contributor | Project work |
+| --- | --- |
+| [Abiral Adhikari](https://github.com/abiral-adhikari) | Colab experiments, collection and tokenization, sentiment model development, Flask prediction and integration work |
+| [Prashant Manandhar](https://github.com/Eemayas) | Next.js interface, Flask integration, YouTube analysis, model comparison and shared training experiments |
+| [Samir Wagle](https://github.com/SamirWagle) | Shared dataset preparation, model experiments and evaluation with the team in Colab |
+
+The history includes the September 2023 Colab work, the December integration branch and the [team application](https://github.com/Eemayas/CommentSense) through July 2025. Joint notebook work is credited above even when a shared file was committed by one member. The notebooks retain exploratory cells and historical Drive paths. Use the command-line trainer for a clean run.
+
+[MIT license for the application](LICENSE) · [Dataset attribution and terms](data/README.md)
