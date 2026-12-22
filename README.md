@@ -117,7 +117,7 @@ Training labels come from Twitter. Sarcasm, multilingual dialogue and YouTube-sp
 | --- | --- |
 | [Abiral Adhikari](https://github.com/abiral-adhikari) | Colab experiments, collection and tokenization, sentiment model development, Flask prediction and integration work |
 | [Prashant Manandhar](https://github.com/Eemayas) | Next.js interface, Flask integration, YouTube analysis, model comparison and shared training experiments |
-| [Samir Wagle](https://github.com/SamirWagle) | Shared dataset preparation, model experiments and evaluation with the team in Colab |
+| [Samir Wagle](https://github.com/SamirWagle) | [GRU and LSTM inference, comment preprocessing and sign-out routing](https://github.com/abiral-adhikari/CommentSense/commit/7a3b7607ce6c54c67d9de709fcfa365a37bd3985), [branch integration](https://github.com/abiral-adhikari/CommentSense/commit/39e0c29c1725a696d1e9e2f1f00567844488679c) and [dependency cleanup](https://github.com/abiral-adhikari/CommentSense/commit/65c27b24a864645856bd56ff0364311c4ea994fd). Shared dataset preparation and evaluation in Colab. |
 
 The history includes the September 2023 Colab work, the December integration branch and the [team application](https://github.com/Eemayas/CommentSense) through July 2025. Joint notebook work is credited above even when a shared file was committed by one member. The notebooks retain exploratory cells and historical Drive paths. Use the command-line trainer for a clean run.
 
