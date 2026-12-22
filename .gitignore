@@ -1,53 +1,22 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
-.yarn/install-state.gz
-
-#flask
-/app/api/flask/env/
-**/env/
-venv
-/app/api/flask/__pycache__/
-/app/api/flask/sentimentmodel.h5
-/app/api/flask/apis.py
-/app/api/flask/rnnmodel.h5
-/app/api/flask/Model/LSTM_sentimentmodel.h5
-app/api/flask/Copy of sentimentmodel.h5
-app/api/flask/GRU_sentimentmodel.h5
-app/api/flask/downloaded_files
-
-#roberta
-/cardiffnlp/
-
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Storegit 
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.venv-*/
+.env*
+!.env.example
 *.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# local env files
-.env*.local
-
-# vercel
-.vercel
-
-# typescript
+*.pyc
+*.pkl
+*.h5
+*.keras
+*.ckpt*
+artifacts/
+data/raw/
+node_modules/
+.next/
+out/
+.vercel/
 *.tsbuildinfo
 next-env.d.ts
+*.log
