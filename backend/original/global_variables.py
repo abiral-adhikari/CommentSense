@@ -1,9 +1,0 @@
-global_comment_list = []
-global_selected_model = "LSTM"
-global_model_LSTM = None
-global_model_RNN = None
-global_model_GRU = None
-global_model_Roberta = None
-global_tokenizer_LSTM = None
-global_tokenizer_RNN = None
-global_tokenizer_Roberta = None

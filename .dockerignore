@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!backend
+!backend/**
+!sentiment.py
+**/__pycache__
