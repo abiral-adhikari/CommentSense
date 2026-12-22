@@ -1,239 +1,109 @@
-/** @format */
-
 "use client";
 
-import React, { FormEvent, useState } from "react";
-import { DropDownButton } from "./DropDown";
-import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import { FormEvent, useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
 import {
-  ADD_COMMENT_DATA_PAGINATION,
-  ADD_COMMENT_DATA_SUCCESS,
-  IS_SHOW_ERROR_MODAL,
-  IS_SHOW_SPINNER,
-  RESET_COMMENT_DATA_PAGINATION,
-  RESET_COMMENT_DATA_SUCCESS,
-  SEARCH_PROMPT_EDIT,
+  FETCH_COMMENT_DATA_SUCCESS,
   YOUTUBE_LINK,
 } from "@/lib/store/Reducer/constant";
-import { scrollToSection } from "@/lib/action/ScrollFunctionalities";
-import { getCommentsAnalysis } from "@/app/constants/apiEndpints";
-import { RootState } from "@/lib/store/Reducer/store";
 
-const Searchbar = () => {
-  const modelOptions = [
-    {
-      title: "Roberta",
-      description: "Accuracy :95%",
-    },
-    {
-      title: "LSTM",
-      description: "Accuracy :90%",
-    },
-    {
-      title: "GRU",
-      description: "Accuracy :89%",
-    },
-    {
-      title: "RNN",
-      description: "Accuracy :85%",
-    },
-  ];
-  const commentOptions = [
-    {
-      title: "100 comments",
-      description: "",
-    },
-    {
-      title: "500 comments",
-      description: "",
-    },
-    {
-      title: "1000 comments",
-      description: "",
-    },
-    {
-      title: "1500 comments",
-      description: "",
-    },
-    {
-      title: "2000 comments",
-      description: "",
-    },
-    {
-      title: "All comments",
-      description:
-        "This will take long time. We will mail you after the result are processed",
-    },
-  ];
+export default function Searchbar() {
   const dispatch = useDispatch();
-  const [youtubeLink, setYoutubeLink] = useState("");
-  const [model, setModel] = useState(modelOptions[0].title);
-  const [comment, setComment] = useState(commentOptions[0].title);
+  const [models, setModels] = useState<string[]>([]);
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const isValidYouTubeURL = (url: string) => {
-    try {
-      const parsedURL = new URL(url);
-      const hostName = parsedURL.hostname;
-      if (
-        hostName.includes("youtube.com") ||
-        hostName.includes("youtube.") ||
-        hostName.endsWith("youtube") ||
-        hostName.includes("youtu.be")
-      ) {
-        return true;
-      }
-    } catch (error) {
-      return false;
-    }
-    return false;
-  };
+  useEffect(() => {
+    axios
+      .get("/api/flask/health")
+      .then(({ data }) => {
+        setModels(data.models);
+        setReady(data.youtube);
+      })
+      .catch(() =>
+        setError(
+          "Start the Flask server and load a trained model to analyze comments.",
+        ),
+      );
+  }, []);
 
-  const baseUrl = useSelector((state: RootState) => state.BaseUrlReducer);
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    var match = comment.match(/\d+/);
-    var commentCount = 100;
-    // Check if a match is found
-    if (match) {
-      // Convert the matched string to a number
-      var commentCount = parseInt(match[0], 10);
-
-      // Log the result
-      console.log(commentCount);
-    } else {
-      // Handle the case where no number is found
-      console.log("No number found in the input string");
-    }
-    dispatch({
-      type: RESET_COMMENT_DATA_SUCCESS,
-      payload: [],
-    });
-    dispatch({
-      type: RESET_COMMENT_DATA_PAGINATION,
-      payload: [],
-    });
-
-    const isValidLink = isValidYouTubeURL(youtubeLink);
-    if (!isValidLink) {
-      alert("Invalid Link\nReason: Not a Youtube URL");
-      return;
-    }
-    const videoID = youtubeLink.match(/[?&]v=([^&]+)/);
-    if (!videoID) {
-      alert("Invalid Link \nReason: Missing video ID");
-      return;
-    }
-
-    dispatch({
-      type: YOUTUBE_LINK,
-      payload: videoID ? videoID[1] : "",
-    });
-
-    dispatch({
-      type: IS_SHOW_SPINNER,
-      payload: true,
-    });
+    const params = Object.fromEntries(new FormData(event.currentTarget));
+    setError("");
+    setBusy(true);
+    dispatch({ type: FETCH_COMMENT_DATA_SUCCESS, payload: [] });
+    dispatch({ type: YOUTUBE_LINK, payload: "" });
     try {
-      const response = await getCommentsAnalysis({
-        baseUrl: baseUrl,
-        config: {
-          params: {
-            youtubeLink: youtubeLink,
-            model,
-            comment,
-            page_number: "1",
-          },
-          timeout: 180000, // Timeout in milliseconds (3 minutes)
-        },
+      const { data } = await axios.get("/api/flask/get_comments_analysis", {
+        params: { ...params, all: 1 },
+        timeout: 180000,
       });
-
-      // console.log({ response });
-      dispatch({
-        type: SEARCH_PROMPT_EDIT,
-        payload: {
-          youtubeLink: youtubeLink,
-          model,
-          comment: commentCount,
-          page_number: "1",
-        },
-      });
-
-      await dispatch({
-        type: ADD_COMMENT_DATA_SUCCESS,
-        payload: response.comments,
-      });
-      await dispatch({
-        type: ADD_COMMENT_DATA_PAGINATION,
-        payload: { key: 1, value: response.comments },
-      });
-    } catch (error) {
-      console.error("Error fetching data:", error);
-      dispatch({
-        type: IS_SHOW_ERROR_MODAL,
-        payload: {
-          isShow: true,
-          title: "Error",
-          description: `${error}`,
-        },
-      });
+      dispatch({ type: FETCH_COMMENT_DATA_SUCCESS, payload: data.comments });
+      dispatch({ type: YOUTUBE_LINK, payload: data.videoId });
+    } catch (err) {
+      setError(
+        (axios.isAxiosError(err) && err.response?.data?.error) ||
+          "Could not reach the analysis service.",
+      );
+    } finally {
+      setBusy(false);
     }
-
-    console.log({
-      searchPrompt: youtubeLink,
-      model,
-      comment,
-      commentextracr: comment.match(/\d+/)![0],
-    });
-    dispatch({
-      type: IS_SHOW_SPINNER,
-      payload: false,
-    });
-
-    scrollToSection("CommentSection");
-  };
+  }
 
   return (
-    <>
-      <form className="mt-5 flex flex-col gap-4" onSubmit={handleSubmit}>
-        <div className="flex flex-col flex-wrap gap-4 sm:flex-row">
-          <input
-            type="text"
-            value={youtubeLink}
-            onChange={(e) => setYoutubeLink(e.target.value)}
-            placeholder="Enter YouTube Link"
-            className="searchbar-input max-w-[56rem]"
-          ></input>
-          <button
-            disabled={youtubeLink === ""}
-            type="submit"
-            className="searchbar-btn"
+    <form
+      className="my-8 flex w-full max-w-2xl flex-col gap-5 rounded-2xl border bg-white p-6 shadow-sm"
+      onSubmit={submit}
+    >
+      <label className="text-sm font-semibold">
+        YouTube link
+        <input
+          required
+          name="youtubeLink"
+          type="url"
+          placeholder="https://www.youtube.com/watch?v=…"
+          className="searchbar-input mt-2"
+        />
+      </label>
+      <div className="flex flex-wrap items-end gap-4">
+        <label className="flex-1 text-sm font-semibold">
+          Model
+          <select name="model" className="searchbar-input mt-2" required>
+            {models.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+        <label className="flex-1 text-sm font-semibold">
+          Comments
+          <select
+            name="comment"
+            defaultValue="50"
+            className="searchbar-input mt-2"
           >
-            Search
-          </button>
-        </div>
-        <div className="mt-1 flex flex-col items-center gap-2 sm:flex-row">
-          <DropDownButton
-            placeholder=" "
-            className="max-h-12 max-w-md"
-            label="Model Selection"
-            options={modelOptions}
-            setSelectedKeys={setModel}
-            selectedKeys={model}
-          />
-
-          <DropDownButton
-            placeholder=" "
-            className="max-h-12 max-w-md"
-            label="Comment Count"
-            options={commentOptions}
-            setSelectedKeys={setComment}
-            selectedKeys={comment}
-          />
-        </div>
-      </form>
-    </>
+            {[12, 25, 50, 100].map((n) => (
+              <option key={n}>{n}</option>
+            ))}
+          </select>
+        </label>
+        <button className="searchbar-btn" disabled={busy || !ready}>
+          {busy ? "Analyzing…" : "Analyze"}
+        </button>
+      </div>
+      {error ? (
+        <p role="alert">{error}</p>
+      ) : (
+        models.length > 0 &&
+        !ready && (
+          <p className="text-sm text-slate-600">
+            YouTube needs a server API key. You can still analyze a single
+            comment.
+          </p>
+        )
+      )}
+    </form>
   );
-};
-
-export default Searchbar;
+}

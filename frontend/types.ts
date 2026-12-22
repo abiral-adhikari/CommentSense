@@ -69,9 +69,9 @@ export type ModelData = {
 };
 
 export type TextDataMap = {
-  GRU: ModelData;
-  LSTM: ModelData;
-  RNN: ModelData;
-  Roberta: ModelData;
+  GRU?: ModelData;
+  LSTM?: ModelData;
+  RNN?: ModelData;
+  Roberta?: ModelData;
   comment: string;
 };

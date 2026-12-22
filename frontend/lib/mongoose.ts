@@ -5,8 +5,7 @@ let isConnected = false;
 export const connectToDB = async () => {
   mongoose.set("strictQuery", true);
 
-  if (!process.env.MONGODB_URI)
-    return console.error("MONGODB_URI is not defined");
+  if (!process.env.MONGODB_URI) throw new Error("Account database unavailable");
 
   if (isConnected) return console.log("=>using existing database connection");
 
@@ -15,6 +14,6 @@ export const connectToDB = async () => {
     isConnected = true;
     console.log("MongoDB connection established");
   } catch (error) {
-    console.error(error);
+    throw error;
   }
 };

@@ -1,27 +1,15 @@
-/**
- * @format
- * @type {import('next').NextConfig}
- */
-
-const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+/** @type {import('next').NextConfig} */
+module.exports = {
   images: {
-    domains: ["lh3.googleusercontent.com", "i.pinimg.com", "images.pexels.com"],
-    // remotePatterns: ["lh3.googleusercontent.com"],
+    domains: [
+      "lh3.googleusercontent.com",
+      "avatars.githubusercontent.com",
+      "i.pinimg.com",
+      "images.pexels.com",
+    ],
   },
-  rewrites: async () => {
-    return [
-      {
-        source: "/api/flask/:path*",
-        destination:
-          process.env.NODE_ENV === "development"
-            ? "http://127.0.0.1:5000/:path*"
-            : "/api/flask/",
-      },
-    ];
+  async rewrites() {
+    const api = process.env.FLASK_URL || "http://127.0.0.1:5328";
+    return [{ source: "/api/flask/:path*", destination: api + "/:path*" }];
   },
 };
-
-module.exports = nextConfig;

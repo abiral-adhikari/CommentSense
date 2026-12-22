@@ -1,16 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import React from "react";
 import ProfileDropDown from "@/components/ProfileDropDown";
-const navIcons = [
-  { src: "/assets/icons/search.svg", alt: "Search" },
-  { src: "/assets/icons/black-heart.svg", alt: "Heart" },
-];
-
 const Navbar = () => {
-  const router = useRouter();
   return (
     <header className="w-full">
       <nav className="nav">
@@ -28,18 +21,7 @@ const Navbar = () => {
           </p>
         </Link>
         <div className="flex items-center gap-5">
-          {navIcons.map((icons) => (
-            <Image
-              key={icons.alt}
-              src={icons.src}
-              alt={icons.alt}
-              height={0}
-              width={0}
-              style={{ width: "30px", height: "auto" }}
-              className="h-auto w-auto object-contain"
-            />
-          ))}
-          <ProfileDropDown />
+          {process.env.NEXT_PUBLIC_ACCOUNTS === "1" && <ProfileDropDown />}
         </div>
       </nav>
     </header>

@@ -21,7 +21,7 @@ const ExportCSVButton: React.FC = () => {
     }));
 
     // Convert the data to CSV format using PapaParse
-    const csv = Papa.unparse(csvData);
+    const csv = Papa.unparse(csvData, { escapeFormulae: true });
 
     // Create a Blob from the CSV
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -55,6 +55,7 @@ const ExportCSVButton: React.FC = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   return (

@@ -33,7 +33,6 @@ const UserProfile = () => {
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   ) => {
     setIsLoading(true);
-    console.log(userDetails);
     // Dispatch action to show spinner
     dispatch({
       type: IS_SHOW_SPINNER,
@@ -50,7 +49,6 @@ const UserProfile = () => {
         body: JSON.stringify(userDetails),
       });
       const newUser = await response.json();
-      console.log("User created:", newUser);
     } catch (error) {
       console.error("Error posting user data:", error);
     }
@@ -88,7 +86,6 @@ const UserProfile = () => {
 
   // Effect to check session and redirect if not logged in
   useEffect(() => {
-    console.log({ session });
     if (session === null) {
       router.push("./login");
     }

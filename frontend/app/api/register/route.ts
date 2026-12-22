@@ -12,23 +12,31 @@ export async function POST(request: Request) {
     const { username, email, password } = body;
 
     //Checking if the data are empty
-    if (!username || !email || !password) {
+    if (
+      ![username, email, password].every(
+        (v) => typeof v === "string" && v.trim(),
+      ) ||
+      !validator.isEmail(email) ||
+      password.length < 8
+    ) {
       return new NextResponse(
-        JSON.stringify({ message: "Missing name, email, or password" }),
+        JSON.stringify({
+          message:
+            "Enter a name, valid email and at least eight password characters.",
+        }),
         {
           status: 400,
-        }
+        },
       );
     }
 
     //checking if password and email are same
     if (validator.equals(email, password)) {
-      console.log(3);
-      new NextResponse(
+      return new NextResponse(
         JSON.stringify({ message: "Password and email shouldn't be same" }),
         {
           status: 400,
-        }
+        },
       );
     }
 
@@ -38,7 +46,7 @@ export async function POST(request: Request) {
     if (isExists) {
       return new NextResponse(
         JSON.stringify({ message: "User Already exists" }),
-        { status: 422 }
+        { status: 422 },
       );
     }
 
@@ -51,16 +59,17 @@ export async function POST(request: Request) {
       email,
       password: passwordHash,
     });
-    console.log(`Profile Created:${createprofile}`);
 
-    return new NextResponse(JSON.stringify(createprofile), { status: 200 });
+    return new NextResponse(JSON.stringify({ id: createprofile._id }), {
+      status: 200,
+    });
   } catch (error: any) {
     console.error(error.message); // Log the error for debugging purposes
     return new NextResponse(
-      JSON.stringify({ message: `Failed to register User: ${error.message}` }),
+      JSON.stringify({ message: "Could not create account" }),
       {
         status: 500,
-      }
+      },
     );
   }
 }

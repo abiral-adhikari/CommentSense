@@ -27,7 +27,7 @@ const columns = [
   { name: "Model", uid: "model" },
   { name: "Result", uid: "result" },
   { name: "Positive", uid: "pos_accuracy" },
-  { name: "Neural", uid: "neu_accuracy" },
+  { name: "Neutral", uid: "neu_accuracy" },
   { name: "Negative", uid: "neg_accuracy" },
 ];
 type Result = {
@@ -38,80 +38,24 @@ type Result = {
   neu_accuracy: number;
   neg_accuracy: number;
 };
-const results: Result[] = [
-  {
-    id: 1,
-    model: "RoBerta",
-    result: 2,
-    pos_accuracy: 20,
-    neu_accuracy: 50,
-    neg_accuracy: 29,
-  },
-  {
-    id: 2,
-    model: "LSTM",
-    result: 0,
-    pos_accuracy: 20,
-    neu_accuracy: 50,
-    neg_accuracy: 29,
-  },
-  {
-    id: 3,
-    model: "RNN",
-    result: 1,
-    pos_accuracy: 20,
-    neu_accuracy: 50,
-    neg_accuracy: 29,
-  },
-  {
-    id: 4,
-    model: "GRU",
-    result: 2,
-    pos_accuracy: 20,
-    neu_accuracy: 50,
-    neg_accuracy: 29,
-  },
-];
-
 export default function ResultsTablarView() {
   const textData: TextDataMap = useSelector(
     (state: RootState) => state.TextReducer,
   );
 
-  const results: Result[] = [
-    {
-      id: 1,
-      model: "RoBerta",
-      result: textData.Roberta.type,
-      pos_accuracy: textData.Roberta.positive_score,
-      neu_accuracy: textData.Roberta.neutral_score,
-      neg_accuracy: textData.Roberta.negative_score,
-    },
-    {
-      id: 2,
-      model: "LSTM",
-      result: textData.LSTM.type,
-      pos_accuracy: textData.LSTM.positive_score,
-      neu_accuracy: textData.LSTM.neutral_score,
-      neg_accuracy: textData.LSTM.negative_score,
-    },
-    {
-      id: 3,
-      model: "RNN",
-      result: textData.RNN.type,
-      pos_accuracy: textData.RNN.positive_score,
-      neu_accuracy: textData.RNN.neutral_score,
-      neg_accuracy: textData.RNN.negative_score,
-    },
-    {
-      id: 4,
-      model: "GRU",
-      result: textData.GRU.type,
-      pos_accuracy: textData.GRU.positive_score,
-      neu_accuracy: textData.GRU.neutral_score,
-      neg_accuracy: textData.GRU.negative_score,
-    },
-  ];
+  const results: Result[] = [];
+  for (const model of ["LSTM", "GRU", "RNN", "Roberta"] as const) {
+    const value = textData[model];
+    if (value)
+      results.push({
+        id: results.length,
+        model,
+        result: value.type,
+        pos_accuracy: value.positive_score,
+        neu_accuracy: value.neutral_score,
+        neg_accuracy: value.negative_score,
+      });
+  }
 
   const renderCell = React.useCallback((user: Result, columnKey: React.Key) => {
     const cellValue = user[columnKey as keyof Result];
@@ -188,7 +132,11 @@ export default function ResultsTablarView() {
   return (
     <>
       <Divider className="my-4" />
-      <Table isHeaderSticky className={`items-center px-6 py-5 md:px-20`}>
+      <Table
+        aria-label="Model predictions"
+        isHeaderSticky
+        className={`items-center px-6 py-5 md:px-20`}
+      >
         <TableHeader columns={columns}>
           {(column) => (
             <TableColumn key={column.uid} align="center">

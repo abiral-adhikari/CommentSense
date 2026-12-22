@@ -1,152 +1,50 @@
-/** @format */
-
 "use client";
-import React, { useState, useEffect, useRef } from "react";
-import { Pagination, Divider } from "@nextui-org/react";
-import { CommentData, CommentDataPaginationState, SearchPrompt } from "@/types";
-import { scrollToSection } from "@/lib/action/ScrollFunctionalities";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  ADD_COMMENT_DATA_PAGINATION,
-  ADD_COMMENT_DATA_SUCCESS,
-  IS_SHOW_SPINNER,
-} from "@/lib/store/Reducer/constant";
-import { getCommentsAnalysisPagination } from "@/app/constants/apiEndpints";
+
+import { useState, useEffect } from "react";
+import { Pagination } from "@nextui-org/react";
+import { useSelector } from "react-redux";
+import { CommentData } from "@/types";
 import { RootState } from "@/lib/store/Reducer/store";
-import AnalysisTabularView, {
-  ColumnHeaderType,
-  YouTubeAnalysisResult,
-} from "@/app/(home)/components/YouTubeCommentAnalysisTablarView";
-import ExportCSVButton from "@/app/(home)/components/ExportCSVButton";
+import AnalysisTabularView from "./YouTubeCommentAnalysisTablarView";
+import ExportCSVButton from "./ExportCSVButton";
 
-const pageSize = 12; // Number of comments to display per page
+const columns = [
+  { name: "Comment", uid: "comments" },
+  { name: "Result", uid: "result" },
+  { name: "Positive", uid: "pos_accuracy" },
+  { name: "Neutral", uid: "neu_accuracy" },
+  { name: "Negative", uid: "neg_accuracy" },
+];
 
-const CommentAnalysisSection = () => {
-  const dispatch = useDispatch();
-  const commentDatas: CommentData[] = useSelector(
+export default function CommentAnalysisSection() {
+  const comments: CommentData[] = useSelector(
     (state: RootState) => state.CommentDataReducer,
   );
-  const searchPrompt: SearchPrompt = useSelector(
-    (state: RootState) => state.SearchPromptReducer,
-  );
-  const commentDataPagination: CommentDataPaginationState = useSelector(
-    (state: RootState) => state.CommentDataPaginationReducer,
-  );
-  const searchLink = useSelector(
-    (state: RootState) => state.YoutubeLinkReducer,
-  );
-  const baseUrl = useSelector((state: RootState) => state.BaseUrlReducer);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [displayedComments, setDisplayedComments] = useState([
-    {
-      type: 0,
-      comment: "",
-      positive_score: 0,
-      negative_score: 0,
-      neutral_score: 0,
-    },
-  ]);
-  const columns: ColumnHeaderType[] = [
-    { name: "Positive", uid: "pos_accuracy" },
-    { name: "Neural", uid: "neu_accuracy" },
-    { name: "Negative", uid: "neg_accuracy" },
-    { name: " Result", uid: "result" },
-    { name: "Comments", uid: "comments" },
-  ];
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const startIndex = (currentPage - 1) * pageSize;
-    const endIndex = startIndex + pageSize;
-    if (commentDataPagination[currentPage] != undefined) {
-      setDisplayedComments(commentDataPagination[currentPage]);
-    }
-
-    console.log({ displayedComments });
-  }, [currentPage, commentDatas, commentDataPagination]);
-  const youTubeAnalysisResult: YouTubeAnalysisResult[] = displayedComments.map(
-    (commentAnalysis, index) => {
-      return {
-        id: index,
-        comments: commentAnalysis.comment,
-        result: commentAnalysis.type,
-        pos_accuracy: commentAnalysis.positive_score,
-        neu_accuracy: commentAnalysis.neutral_score,
-        neg_accuracy: commentAnalysis.negative_score,
-      };
-    },
-  );
-
-  if (!searchLink && commentDatas.length === 0) return;
-
+  const [page, setPage] = useState(1);
+  useEffect(() => setPage(1), [comments]);
+  if (!comments.length) return null;
+  const rows = comments.slice((page - 1) * 12, page * 12).map((item, id) => ({
+    id,
+    comments: item.comment,
+    result: item.type,
+    pos_accuracy: item.positive_score,
+    neu_accuracy: item.neutral_score,
+    neg_accuracy: item.negative_score,
+  }));
   return (
-    <>
-      <section
-        id="CommentSection"
-        ref={sectionRef}
-        className={`items-center px-6 py-5 md:px-20`}
-      >
-        <div className="flex flex-row items-center justify-between">
-          <h1 className="head-text">Comments Analysis</h1>
-          <ExportCSVButton />
-        </div>
-
-        <AnalysisTabularView
-          columnsHeader={columns}
-          dataToView={youTubeAnalysisResult}
-        />
-        <Divider className="mt-5" />
-        <div className="mt-5 flex flex-row justify-center">
-          <Pagination
-            showControls
-            siblings={0}
-            total={
-              searchPrompt.comment % pageSize === 0
-                ? searchPrompt.comment / pageSize
-                : Math.ceil(searchPrompt.comment / pageSize)
-            }
-            boundaries={1}
-            color="secondary"
-            page={currentPage}
-            onChange={async (e: number) => {
-              setCurrentPage(e);
-              dispatch({
-                type: IS_SHOW_SPINNER,
-                payload: true,
-              });
-              if (!(e in commentDataPagination)) {
-                try {
-                  const response = await getCommentsAnalysisPagination({
-                    baseUrl: baseUrl,
-                    params: {
-                      page_number: e.toString(),
-                    },
-                  });
-                  console.log({ comments: response.comments });
-                  await dispatch({
-                    type: ADD_COMMENT_DATA_PAGINATION,
-                    payload: { key: e, value: response.comments },
-                  });
-
-                  await dispatch({
-                    type: ADD_COMMENT_DATA_SUCCESS,
-                    payload: response.comments,
-                  });
-                } catch (error) {
-                  console.error("Error fetching data:", error);
-                }
-              }
-              dispatch({
-                type: IS_SHOW_SPINNER,
-                payload: false,
-              });
-              scrollToSection("CommentSection");
-            }}
-          />
-        </div>
-      </section>{" "}
-    </>
+    <section className="mx-auto max-w-6xl px-5 py-6">
+      <div className="mb-5 flex items-center justify-between">
+        <h2 className="text-2xl font-semibold">{comments.length} comments</h2>
+        <ExportCSVButton />
+      </div>
+      <AnalysisTabularView columnsHeader={columns} dataToView={rows} />
+      <Pagination
+        className="mt-5"
+        showControls
+        page={page}
+        total={Math.ceil(comments.length / 12)}
+        onChange={setPage}
+      />
+    </section>
   );
-};
-
-export default CommentAnalysisSection;
+}

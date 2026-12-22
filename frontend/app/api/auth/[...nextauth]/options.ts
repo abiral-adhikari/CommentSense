@@ -49,7 +49,7 @@ export const options: NextAuthOptions = {
         // return Authorize(credentials, req);
         // const dispatch = useDispatch();
         try {
-          connectToDB();
+          await connectToDB();
           if (!credentials?.password || !credentials?.email) return null;
 
           const user = await UserLogin.findOne({
@@ -65,12 +65,15 @@ export const options: NextAuthOptions = {
 
           const passwordMatch = await bcrypt.compare(
             credentials?.password,
-            user.password
+            user.password,
           );
 
           if (passwordMatch) {
-            console.log(`User Login:${user}`);
-            return user;
+            return {
+              id: String(user._id),
+              email: user.email,
+              name: user.username,
+            };
           } else {
             return null;
           }
@@ -85,5 +88,5 @@ export const options: NextAuthOptions = {
     strategy: "jwt",
   },
   secret: process.env.NEXTAUTH_SECRET,
-  debug: process.env.NODE_ENV === "development",
+  debug: false,
 };

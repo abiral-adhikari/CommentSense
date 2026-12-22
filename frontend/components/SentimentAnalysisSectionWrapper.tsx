@@ -1,65 +1,41 @@
 import Link from "next/link";
 import React from "react";
-interface SentimentAnalysisSectionWrapperProps {
+
+export default function AnalysisSection({
+  children,
+  isYoutubeAnalysis: video,
+}: {
   children: React.ReactNode;
   isYoutubeAnalysis: boolean;
-}
-
-const SentimentAnalysisSectionWrapper: React.FC<
-  SentimentAnalysisSectionWrapperProps
-> = ({ children, isYoutubeAnalysis }) => {
+}) {
   return (
-    <section className="flex flex-grow flex-col items-center justify-center px-6 md:px-20">
-      <p className="small-text">Discover Smart Sentiment Analysis &rarr;</p>
-      <h1 className="head-text text-center">
-        Supercharge Your Insights with
-        <span className="text-primary"> CommentSense</span>
+    <section className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 py-10">
+      <nav
+        className="flex rounded-full border border-slate-200 bg-white p-1 shadow-sm"
+        aria-label="Analysis mode"
+      >
+        {["YouTube video", "Single comment"].map((name, i) => (
+          <Link
+            key={name}
+            href={i ? "/predict" : "/"}
+            aria-current={video === (i === 0) ? "page" : undefined}
+            className="rounded-full px-5 py-2 text-sm font-semibold text-slate-600 aria-[current=page]:bg-slate-900 aria-[current=page]:text-white"
+          >
+            {name}
+          </Link>
+        ))}
+      </nav>
+      <h1 className="mt-10 text-center text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+        {video
+          ? "How did the audience react?"
+          : "Compare sentiment predictions"}
       </h1>
-      <p className="mt-6 text-center">
-        Unlock insights with CommentSense, the ultimate tool for powerful,
-        intuitive sentiment analysis. Drive engagement, improve retention, and
-        accelerate growth with advanced, self-serve analytics.
+      <p className="mt-4 max-w-lg text-center text-slate-600">
+        {video
+          ? "Paste a YouTube link to score the latest English-language comments and export the results."
+          : "Enter one English comment to compare the positive, neutral and negative scores from each available model."}
       </p>
-      {isYoutubeAnalysis ? (
-        <p>
-          Get Started with a
-          <Link
-            className="font-bold text-blue-500 underline"
-            href={"https://www.youtube.com/"}
-            target="_"
-          >
-            {" "}
-            Youtube{" "}
-          </Link>
-          Link or Try{" "}
-          <Link
-            className="font-bold text-blue-500 underline"
-            href={"./predict"}
-          >
-            Single Text{" "}
-          </Link>
-          Input!
-        </p>
-      ) : (
-        <p>
-          Try it out with
-          <Link
-            className="font-bold text-blue-500 underline"
-            href={"./predict"}
-          >
-            {" "}
-            Single Text{" "}
-          </Link>
-          Link or instead try for{" "}
-          <Link className="font-bold text-blue-500 underline" href={"./"}>
-            Youtube
-          </Link>
-        </p>
-      )}
-
       {children}
     </section>
   );
-};
-
-export default SentimentAnalysisSectionWrapper;
+}

@@ -7,9 +7,8 @@ import Navbar from "@/components/Navbar";
 import Searchbar from "@/app/(home)/components/Searchbar";
 import CommentAnalysisSection from "@/app/(home)/components/CommentSection";
 import YoutubeVideoSection from "@/app/(home)/components/YoutubeVideoSection";
-import EndpointSetup from "@/components/EndpointSetup";
 import SentimentAnalysisSectionWrapper from "@/components/SentimentAnalysisSectionWrapper";
-import ModelDetailCarousel from "./(home)/components/ModelDetailCarousel";
+import ModelResults from "./(home)/components/ModelResults";
 
 export default async function Home() {
   return (
@@ -17,14 +16,12 @@ export default async function Home() {
       <Navbar />
       <SentimentAnalysisSectionWrapper isYoutubeAnalysis={true}>
         <Searchbar />
-        <EndpointSetup />
         <Divider className="my-1 mt-6" />
-        <ModelDetailCarousel />
+        <ModelResults />
       </SentimentAnalysisSectionWrapper>
 
-      <YoutubeVideoSection />
-
       <CommentAnalysisSection />
+      <YoutubeVideoSection />
     </div>
   );
 }

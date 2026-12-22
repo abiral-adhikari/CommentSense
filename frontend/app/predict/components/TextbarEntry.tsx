@@ -1,90 +1,61 @@
-/** @format */
-
 "use client";
 
-import { singleCommentAnalysis } from "@/app/constants/apiEndpints";
-import {
-  ADD_TEXT,
-  IS_SHOW_ERROR_MODAL,
-  IS_SHOW_SPINNER,
-  IS_SHOW_SUCESS_MODAL,
-  REMOVE_TEXT,
-} from "@/lib/store/Reducer/constant";
-import { RootState } from "@/lib/store/Reducer/store";
-import { removeComment } from "@/lib/store/Reducer/textReducer";
+import axios from "axios";
 import { FormEvent, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { ADD_TEXT, REMOVE_TEXT } from "@/lib/store/Reducer/constant";
 
-const TextbarEntry = () => {
+export default function TextbarEntry() {
   const dispatch = useDispatch();
   const [text, setText] = useState("");
-  const baseUrl = useSelector((state: RootState) => state.BaseUrlReducer);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    dispatch({
-      type: REMOVE_TEXT,
-      payload: [],
-    });
-    removeComment();
-    dispatch({
-      type: IS_SHOW_SPINNER,
-      payload: true,
-    });
-
+    setBusy(true);
+    setError("");
+    dispatch({ type: REMOVE_TEXT });
     try {
-      const response = await singleCommentAnalysis({
-        baseUrl: baseUrl,
-        config: { params: { text: text } },
-      });
-
-      dispatch({
-        type: ADD_TEXT,
-        payload: response,
-      });
-      dispatch({
-        type: IS_SHOW_SUCESS_MODAL,
-        payload: {
-          isShow: false,
-          title: "Sucess",
-          description: "Text is successfully analyzed",
-        },
-      });
-    } catch (error: any) {
-      dispatch({
-        type: IS_SHOW_ERROR_MODAL,
-        payload: {
-          isShow: true,
-          title: "Error",
-          description: `${error.response?.data.error}`,
-        },
-      });
-      console.log("Error fetching data:", error);
+      const { data } = await axios.post(
+        "/api/flask/single-comment-analysis",
+        { text },
+        { timeout: 180000 },
+      );
+      dispatch({ type: ADD_TEXT, payload: data });
+    } catch (err) {
+      setError(
+        (axios.isAxiosError(err) && err.response?.data?.error) ||
+          "Could not reach the analysis service.",
+      );
+    } finally {
+      setBusy(false);
     }
-  };
-
+  }
   return (
-    <>
-      <form className="mt-5 flex flex-col gap-4" onSubmit={handleSubmit}>
-        <div className="flex flex-wrap gap-4">
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Enter the text for analysis"
-            className="searchbar-input max-w-[56rem] sm:min-w-[40rem]"
-            rows={5}
-          />
-          <button
-            disabled={text === ""}
-            type="submit"
-            className="searchbar-btn"
-          >
-            Search
-          </button>
-        </div>
-      </form>{" "}
-    </>
+    <form
+      className="mt-8 flex w-full max-w-2xl flex-col gap-4 rounded-2xl border bg-white p-6 shadow-sm"
+      onSubmit={submit}
+    >
+      <label className="text-sm font-semibold">
+        Comment
+        <textarea
+          required
+          maxLength={2000}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="I loved the soundtrack, but the ending felt rushed."
+          rows={3}
+          className="searchbar-input mt-2"
+        />
+      </label>
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-slate-500">{text.length} / 2,000</span>
+        <button disabled={busy || !text.trim()} className="searchbar-btn">
+          {busy ? "Analyzing…" : "Analyze"}
+        </button>
+      </div>
+      {error && <p role="alert">{error}</p>}
+    </form>
   );
-};
-
-export default TextbarEntry;
+}
